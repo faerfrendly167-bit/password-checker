@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Проверка пароля</title>
+<title id="pageTitle">Проверка пароля</title>
 <style>
 :root{--bg:#f2e4d2;--card:#fffaf3;--tx:#2a2118;--mut:#7a6a5a;--bd:#dccbb6;--soft:#efe3d3;--ac:#2f6fb5;--ok:#2d7a52;--err:#a3243b;--s0:#d0382f;--s1:#e0701a;--s2:#d9a400;--s3:#2d9a63;--s4:#1593a6;--sh:0 8px 28px rgba(90,55,20,.10);--cl:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1814;--card:#262019;--tx:#f3ebe0;--mut:#b3a595;--bd:#4a4034;--soft:#332b22;--ac:#6aa6f0;--ok:#5fc08f;--err:#ff8fa8;--sh:0 8px 28px rgba(0,0,0,.35);--cl:rgba(255,255,255,.08);color-scheme:dark}}
@@ -14,6 +14,10 @@ body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 "Nunito","Treb
 .cloud{position:absolute;width:84px;height:24px;background:var(--cl);border-radius:99px}
 .cloud:after{content:"";position:absolute;left:22px;top:-14px;width:36px;height:30px;background:var(--cl);border-radius:50%}
 main{position:relative;max-width:560px;margin:0 auto;padding:44px 20px 48px}
+.lang-bar{display:flex;justify-content:flex-end;margin-bottom:10px}
+.lang-switch{display:inline-flex;background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:3px;box-shadow:var(--sh)}
+.lang-btn{border:0;background:transparent;color:var(--mut);font:inherit;font-weight:800;font-size:.82rem;padding:5px 12px;border-radius:99px;cursor:pointer;transition:.15s}
+.lang-btn.active{background:var(--ac);color:#fff}
 .hero{position:relative;background:#2f6fb5;color:#fff;border-radius:32px;padding:0 32px 36px;margin-top:40px;box-shadow:var(--sh)}
 .av{display:block;margin:0 auto;transform:translateY(-32px);margin-bottom:-12px}
 .hero h1{text-align:center;font-size:1.8rem;font-weight:800;margin:0 0 6px}
@@ -63,10 +67,16 @@ ul.g li{margin:6px 0}
 <body>
 <div class="cloud" style="left:6%;top:26px"></div><div class="cloud" style="right:8%;top:70px;transform:scale(.7)"></div>
 <main>
+<div class="lang-bar">
+  <div class="lang-switch" role="group" aria-label="Language switch">
+    <button type="button" class="lang-btn active" id="btnRu" data-lang="ru">RU</button>
+    <button type="button" class="lang-btn" id="btnEn" data-lang="en">EN</button>
+  </div>
+</div>
 <section class="hero">
   <svg class="av" width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="#fff" stroke="#2f6fb5" stroke-width="3"/><circle cx="36" cy="28" r="10" fill="#2f6fb5"/><path d="M16 60c2-12 10-18 20-18s18 6 20 18a34 34 0 0 1-40 0z" fill="#2f6fb5"/></svg>
-  <h1>Проверка пароля</h1>
-  <p class="lead">Пароль не покидает ваш браузер</p>
+  <h1 id="h1Title">Проверка пароля</h1>
+  <p class="lead" id="leadText">Пароль не покидает ваш браузер</p>
   <div class="box">
     <input id="pw" type="password" autocomplete="off" spellcheck="false" placeholder="Введите пароль" aria-label="Пароль">
     <button class="eye" id="eye" type="button" aria-label="Показать пароль"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
@@ -79,29 +89,29 @@ ul.g li{margin:6px 0}
   <svg class="key" viewBox="0 0 60 140"><circle cx="30" cy="30" r="20" fill="none" stroke="#f4b92c" stroke-width="12"/><rect x="24" y="48" width="12" height="86" rx="6" fill="#f4b92c"/><rect x="34" y="94" width="18" height="11" rx="5" fill="#f4b92c"/><rect x="34" y="114" width="13" height="11" rx="5" fill="#f4b92c"/></svg>
 </section>
 <div class="card">
-<h2>Надёжность</h2>
+<h2 id="h2Strength">Надёжность</h2>
 <div class="seg" id="seg"><i></i><i></i><i></i><i></i><i></i></div>
 <div id="label">—</div>
 <dl>
-  <div class="row"><dt>Длина</dt><dd id="len">—</dd></div>
-  <div class="row"><dt>Энтропия</dt><dd id="ent">—</dd></div>
-  <div class="row"><dt>Взлом по утечке хэша (10 млрд/с)</dt><dd id="t1">—</dd></div>
-  <div class="row"><dt>Онлайн-атака (100/с)</dt><dd id="t2">—</dd></div>
+  <div class="row"><dt id="dtLen">Длина</dt><dd id="len">—</dd></div>
+  <div class="row"><dt id="dtEnt">Энтропия</dt><dd id="ent">—</dd></div>
+  <div class="row"><dt id="dtT1">Взлом по утечке хэша (10 млрд/с)</dt><dd id="t1">—</dd></div>
+  <div class="row"><dt id="dtT2">Онлайн-атака (100/с)</dt><dd id="t2">—</dd></div>
 </dl>
 
 <div id="sugWrap" hidden>
   <hr>
-  <h2>Более защищённая версия вашего пароля</h2>
+  <h2 id="h2Sug">Более защищённая версия вашего пароля</h2>
   <div class="box"><span class="val" id="sug"></span><button class="lnk" id="sugCopy" type="button">Копировать</button></div>
   <p class="note" id="sugInfo"></p>
   <div class="btns"><button class="btn sec" id="sugNew" type="button">Другой вариант</button></div>
 </div>
 
 <hr>
-<h2>Случайный пароль</h2>
+<h2 id="h2Gen">Случайный пароль</h2>
 <div class="box"><span class="val" id="gen"></span><button class="lnk" id="genCopy" type="button">Копировать</button></div>
 <div class="opts">
-  <label>Длина: <b id="gl">16</b> <input id="glen" type="range" min="8" max="64" value="16"></label>
+  <label><span id="lblLen">Длина:</span> <b id="gl">16</b> <input id="glen" type="range" min="8" max="64" value="16"></label>
   <label><input type="checkbox" id="cL" checked> a–z</label>
   <label><input type="checkbox" id="cU" checked> A–Z</label>
   <label><input type="checkbox" id="cD" checked> 0–9</label>
@@ -111,14 +121,8 @@ ul.g li{margin:6px 0}
 <p class="note" id="genInfo"></p>
 
 <hr>
-<h2>Как защитить пароли</h2>
-<ul class="g">
-  <li>Длина важнее сложности: от 12–16 символов.</li>
-  <li>Свой уникальный пароль для каждого сайта; используйте менеджер паролей.</li>
-  <li>Включите двухфакторную аутентификацию (2FA).</li>
-  <li>Не используйте имена, даты и популярные слова.</li>
-  <li>Не вводите настоящие пароли в чужих сервисах.</li>
-</ul>
+<h2 id="h2Guide">Как защитить пароли</h2>
+<ul class="g" id="guideList"></ul>
 </div>
 </main>
 <script>
@@ -127,29 +131,129 @@ var $=function(i){return document.getElementById(i)};
 var COMMON=["password","123456","12345678","123456789","qwerty","111111","admin","letmein","welcome","iloveyou","abc123","password1","qwerty123","1q2w3e4r","parol","пароль","йцукен","000000","dragon","monkey","football","123123","qazwsx","zaq12wsx","12345","1234567890","qwertyuiop","admin123"];
 var ROWS=["qwertyuiop","asdfghjkl","zxcvbnm","1234567890","йцукенгшщзхъ","фывапролджэ","ячсмитьбю"];
 var COL=["var(--s0)","var(--s1)","var(--s2)","var(--s3)","var(--s4)"];
-var NAMES=["Очень слабый","Слабый","Средний","Хороший","Отличный"];
-var REQS=[["Не менее 8 символов",function(p){return p.length>=8}],["1 буква",function(p){return /[A-Za-zА-Яа-яЁё]/.test(p)}],["1 цифра",function(p){return /[0-9]/.test(p)}],["1 специальный символ",function(p){return /[^A-Za-z0-9А-Яа-яЁё]/.test(p)}],["Не из списка популярных паролей",function(p){return !!p&&COMMON.indexOf(p.toLowerCase())<0}]];
+var lang="ru";
+
+var I18N={
+  ru:{
+    pageTitle:"Проверка пароля",
+    h1Title:"Проверка пароля",
+    leadText:"Пароль не покидает ваш браузер",
+    placeholder:"Введите пароль",
+    ariaPw:"Пароль",
+    ariaEye:"Показать пароль",
+    h2Strength:"Надёжность",
+    dtLen:"Длина",
+    dtEnt:"Энтропия",
+    dtT1:"Взлом по утечке хэша (10 млрд/с)",
+    dtT2:"Онлайн-атака (100/с)",
+    h2Sug:"Более защищённая версия вашего пароля",
+    h2Gen:"Случайный пароль",
+    lblLen:"Длина:",
+    genBtn:"Сгенерировать",
+    sugNew:"Другой вариант",
+    copy:"Копировать",
+    copied:"Скопировано",
+    h2Guide:"Как защитить пароли",
+    errReq:"Пожалуйста, создайте пароль, который соответствует всем требованиям ниже",
+    names:["Очень слабый","Слабый","Средний","Хороший","Отличный"],
+    reqs:[
+      ["Не менее 8 символов",function(p){return p.length>=8}],
+      ["1 буква",function(p){return /[A-Za-zА-Яа-яЁё]/.test(p)}],
+      ["1 цифра",function(p){return /[0-9]/.test(p)}],
+      ["1 специальный символ",function(p){return /[^A-Za-z0-9А-Яа-яЁё]/.test(p)}],
+      ["Не из списка популярных паролей",function(p){return !!p&&COMMON.indexOf(p.toLowerCase())<0}]
+    ],
+    repIssue:"Повторяющиеся символы подряд",
+    seqIssue:"Последовательности (abc, 123, qwe…)",
+    instant:"мгновенно",
+    quad:"более квадриллиона лет",
+    units:[["сек.",60],["мин.",60],["ч.",24],["дн.",365],["лет",1000],["тыс. лет",1000],["млн лет",1000],["млрд лет",1000]],
+    lenUnit:" симв.",
+    bitsUnit:" бит",
+    crackPrefix:"взлом: ",
+    sugMeta:function(ent,t){return "Энтропия ≈ "+Math.round(ent)+" бит · взлом: "+t+". Сделан из вашего пароля: замены символов и добавленные знаки."},
+    genMeta:function(lvl,ent,t){return I18N.ru.names[lvl]+" · энтропия ≈ "+Math.round(ent)+" бит · взлом: "+t},
+    guide:[
+      "Длина важнее сложности: от 12–16 символов.",
+      "Свой уникальный пароль для каждого сайта; используйте менеджер паролей.",
+      "Включите двухфакторную аутентификацию (2FA).",
+      "Не используйте имена, даты и популярные слова.",
+      "Не вводите настоящие пароли в чужих сервисах."
+    ]
+  },
+  en:{
+    pageTitle:"Password Strength Checker",
+    h1Title:"Password Strength Checker",
+    leadText:"Your password never leaves your browser",
+    placeholder:"Enter a password",
+    ariaPw:"Password",
+    ariaEye:"Show password",
+    h2Strength:"Strength",
+    dtLen:"Length",
+    dtEnt:"Entropy",
+    dtT1:"Offline hash crack (10B/s)",
+    dtT2:"Online attack (100/s)",
+    h2Sug:"Stronger version of your password",
+    h2Gen:"Random password",
+    lblLen:"Length:",
+    genBtn:"Generate",
+    sugNew:"Another option",
+    copy:"Copy",
+    copied:"Copied",
+    h2Guide:"How to protect passwords",
+    errReq:"Please create a password that meets all the requirements below",
+    names:["Very weak","Weak","Fair","Good","Strong"],
+    reqs:[
+      ["At least 8 characters",function(p){return p.length>=8}],
+      ["1 letter",function(p){return /[A-Za-zА-Яа-яЁё]/.test(p)}],
+      ["1 digit",function(p){return /[0-9]/.test(p)}],
+      ["1 special character",function(p){return /[^A-Za-z0-9А-Яа-яЁё]/.test(p)}],
+      ["Not in common password list",function(p){return !!p&&COMMON.indexOf(p.toLowerCase())<0}]
+    ],
+    repIssue:"Repeated characters in a row",
+    seqIssue:"Sequences (abc, 123, qwe…)",
+    instant:"instantly",
+    quad:"over a quadrillion years",
+    units:[["sec",60],["min",60],["hr",24],["days",365],["years",1000],["thousand yrs",1000],["million yrs",1000],["billion yrs",1000]],
+    lenUnit:" chars",
+    bitsUnit:" bits",
+    crackPrefix:"crack: ",
+    sugMeta:function(ent,t){return "Entropy ≈ "+Math.round(ent)+" bits · crack: "+t+". Built from your input: character substitutions and added symbols."},
+    genMeta:function(lvl,ent,t){return I18N.en.names[lvl]+" · entropy ≈ "+Math.round(ent)+" bits · crack: "+t},
+    guide:[
+      "Length matters more than complexity: aim for 12–16+ characters.",
+      "Use a unique password for every site and use a password manager.",
+      "Turn on two-factor / multi-factor authentication (2FA/MFA).",
+      "Avoid names, dates, and common words.",
+      "Never enter real passwords on untrusted websites."
+    ]
+  }
+};
+
+function t(){return I18N[lang]}
 function rnd(n){var a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%n}
 function pick(s){return s[rnd(s.length)]}
 function fmt(sec){
-  if(sec<1)return "мгновенно";
-  var u=[["сек.",60],["мин.",60],["ч.",24],["дн.",365],["лет",1000],["тыс. лет",1000],["млн лет",1000],["млрд лет",1000]],v=sec;
+  var d=t();
+  if(sec<1)return d.instant;
+  var u=d.units,v=sec;
   for(var i=0;i<u.length;i++){
-    if(v<u[i][1]||i==u.length-1){if(v>=1e6&&i==u.length-1)return "более квадриллиона лет";return (v<10?v.toFixed(1):Math.round(v))+" "+u[i][0]}
+    if(v<u[i][1]||i==u.length-1){if(v>=1e6&&i==u.length-1)return d.quad;return (v<10?v.toFixed(1):Math.round(v))+" "+u[i][0]}
     v/=u[i][1];
   }
 }
 function analyze(p){
+  var d=t();
   var pool=(/[a-zа-яё]/.test(p)?26:0)+(/[A-ZА-ЯЁ]/.test(p)?26:0)+(/[0-9]/.test(p)?10:0)+(/[^A-Za-z0-9А-Яа-яЁё]/.test(p)?33:0);
   var eff=p.length,issues=[],lp=p.toLowerCase(),rep=0,seq=0,i;
   for(i=1;i<p.length;i++)if(p[i]===p[i-1])rep++;
-  if(rep){eff-=rep*.8;issues.push("Повторяющиеся символы подряд")}
+  if(rep){eff-=rep*.8;issues.push(d.repIssue)}
   for(i=0;i+2<lp.length;i++){
-    var a=lp.charCodeAt(i),b=lp.charCodeAt(i+1),c=lp.charCodeAt(i+2),t=lp.substr(i,3),hit=(b-a===c-b&&Math.abs(b-a)===1);
-    for(var r=0;r<ROWS.length&&!hit;r++)hit=ROWS[r].indexOf(t)>-1||ROWS[r].split("").reverse().join("").indexOf(t)>-1;
+    var a=lp.charCodeAt(i),b=lp.charCodeAt(i+1),c=lp.charCodeAt(i+2),s=lp.substr(i,3),hit=(b-a===c-b&&Math.abs(b-a)===1);
+    for(var r=0;r<ROWS.length&&!hit;r++)hit=ROWS[r].indexOf(s)>-1||ROWS[r].split("").reverse().join("").indexOf(s)>-1;
     if(hit)seq++;
   }
-  if(seq){eff-=seq*1.2;issues.push("Последовательности (abc, 123, qwe…)")}
+  if(seq){eff-=seq*1.2;issues.push(d.seqIssue)}
   var ent=pool?Math.max(0,eff)*Math.log2(pool):0;
   if(COMMON.indexOf(lp)>-1)ent=Math.min(ent,10);
   var lvl=ent<28?0:ent<36?1:ent<60?2:ent<80?3:4,g=Math.pow(2,Math.max(ent-1,0));
@@ -178,33 +282,68 @@ function genPw(){
   var n=+$("glen").value,all=sets.join(""),arr=[],i;
   sets.forEach(function(s){arr.push(pick(s))});
   while(arr.length<n)arr.push(pick(all));
-  for(i=arr.length-1;i>0;i--){var j=rnd(i+1),t=arr[i];arr[i]=arr[j];arr[j]=t}
+  for(i=arr.length-1;i>0;i--){var j=rnd(i+1),tmp=arr[i];arr[i]=arr[j];arr[j]=tmp}
   var pw=arr.join(""),a=analyze(pw);
   $("gen").textContent=pw;
-  $("genInfo").textContent=NAMES[a.lvl]+" · энтропия ≈ "+Math.round(a.ent)+" бит · взлом: "+fmt(a.t1);
+  $("genInfo").textContent=t().genMeta(a.lvl,a.ent,fmt(a.t1));
 }
 function copy(el,btn){
-  var t=el.textContent,old=btn.textContent;if(!t)return;
-  try{navigator.clipboard.writeText(t).then(function(){btn.textContent="Скопировано";setTimeout(function(){btn.textContent=old},1200)},function(){})}catch(e){}
+  var txt=el.textContent,d=t();if(!txt)return;
+  try{navigator.clipboard.writeText(txt).then(function(){btn.textContent=d.copied;setTimeout(function(){btn.textContent=d.copy},1200)},function(){})}catch(e){}
 }
 function newSug(){
   var p=$("pw").value;if(!p)return;
   var s=strengthen(p),a=analyze(s);
   $("sug").textContent=s;
-  $("sugInfo").textContent="Энтропия ≈ "+Math.round(a.ent)+" бит · взлом: "+fmt(a.t1)+". Сделан из вашего пароля: замены символов и добавленные знаки.";
+  $("sugInfo").textContent=t().sugMeta(a.ent,fmt(a.t1));
   $("sugWrap").hidden=false;
 }
+function renderGuide(){
+  var gl=$("guideList");
+  gl.innerHTML="";
+  t().guide.forEach(function(item){
+    var li=document.createElement("li");
+    li.textContent=item;
+    gl.appendChild(li);
+  });
+}
+function applyStaticLang(){
+  var d=t();
+  document.documentElement.lang=lang;
+  $("pageTitle").textContent=d.pageTitle;
+  $("h1Title").textContent=d.h1Title;
+  $("leadText").textContent=d.leadText;
+  $("pw").placeholder=d.placeholder;
+  $("pw").setAttribute("aria-label",d.ariaPw);
+  $("eye").setAttribute("aria-label",d.ariaEye);
+  $("h2Strength").textContent=d.h2Strength;
+  $("dtLen").textContent=d.dtLen;
+  $("dtEnt").textContent=d.dtEnt;
+  $("dtT1").textContent=d.dtT1;
+  $("dtT2").textContent=d.dtT2;
+  $("h2Sug").textContent=d.h2Sug;
+  $("h2Gen").textContent=d.h2Gen;
+  $("lblLen").textContent=d.lblLen;
+  $("genBtn").textContent=d.genBtn;
+  $("sugNew").textContent=d.sugNew;
+  $("sugCopy").textContent=d.copy;
+  $("genCopy").textContent=d.copy;
+  $("h2Guide").textContent=d.h2Guide;
+  $("btnRu").classList.toggle("active",lang==="ru");
+  $("btnEn").classList.toggle("active",lang==="en");
+  renderGuide();
+}
 function update(){
-  var p=$("pw").value,seg=$("seg").children,rq=$("reqs"),w=$("warn"),i,all=true;
+  var p=$("pw").value,seg=$("seg").children,rq=$("reqs"),w=$("warn"),i,all=true,d=t();
   rq.innerHTML="";w.innerHTML="";
-  REQS.forEach(function(r){
+  d.reqs.forEach(function(r){
     var ok=r[1](p);if(!ok)all=false;
     var li=document.createElement("li");li.className=ok?"ok":"";
     var ic=document.createElement("span");ic.className="ic";ic.textContent=ok?"✓":"✕";
     var tx=document.createElement("span");tx.textContent=r[0];
     li.appendChild(ic);li.appendChild(tx);rq.appendChild(li);
   });
-  $("err").textContent=(p&&!all)?"Пожалуйста, создайте пароль, который соответствует всем требованиям ниже":"";
+  $("err").textContent=(p&&!all)?d.errReq:"";
   if(!p){
     for(i=0;i<5;i++)seg[i].style.background="";
     $("label").textContent="—";$("label").style.color="";
@@ -213,13 +352,23 @@ function update(){
   }
   var a=analyze(p);
   for(i=0;i<5;i++)seg[i].style.background=i<=a.lvl?COL[a.lvl]:"";
-  $("label").textContent=NAMES[a.lvl];$("label").style.color=COL[a.lvl];
-  $("len").textContent=a.len+" симв.";
-  $("ent").textContent=Math.round(a.ent)+" бит";
+  $("label").textContent=d.names[a.lvl];$("label").style.color=COL[a.lvl];
+  $("len").textContent=a.len+d.lenUnit;
+  $("ent").textContent=Math.round(a.ent)+d.bitsUnit;
   $("t1").textContent=fmt(a.t1);$("t2").textContent=fmt(a.t2);
-  a.issues.forEach(function(t){var li=document.createElement("li");li.textContent="⚠ "+t;w.appendChild(li)});
+  a.issues.forEach(function(issue){var li=document.createElement("li");li.textContent="⚠ "+issue;w.appendChild(li)});
   newSug();
 }
+function setLang(next){
+  if(next!==lang&&(next==="ru"||next==="en")){
+    lang=next;
+    applyStaticLang();
+    update();
+    genPw();
+  }
+}
+$("btnRu").addEventListener("click",function(){setLang("ru")});
+$("btnEn").addEventListener("click",function(){setLang("en")});
 $("pw").addEventListener("input",update);
 $("eye").addEventListener("click",function(){var h=$("pw").type==="password";$("pw").type=h?"text":"password";this.style.opacity=h?".55":"1"});
 $("sugNew").addEventListener("click",newSug);
@@ -228,7 +377,7 @@ $("genBtn").addEventListener("click",genPw);
 $("genCopy").addEventListener("click",function(){copy($("gen"),this)});
 $("glen").addEventListener("input",function(){$("gl").textContent=this.value;genPw()});
 ["cL","cU","cD","cS"].forEach(function(id){$(id).addEventListener("change",genPw)});
-update();genPw();
+applyStaticLang();update();genPw();
 })();
 </script>
 </body>
